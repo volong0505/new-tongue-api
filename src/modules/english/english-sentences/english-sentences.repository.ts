@@ -34,8 +34,17 @@ export class EnglishSentencesRepository {
         const { userId, keyword, page = 1, sortField, sortOrder } = req;
 
         const limit = 12; // Number of items per page 
+        
+        const conditions: any = {
+            userId: new Types.ObjectId(userId),
+        }
 
         let query = this.model.aggregate([
+            {
+                $match: {
+                    userId: new Types.ObjectId(userId),
+                }
+            },
             ...(keyword ? [{
                 $match: {
                     $or: [

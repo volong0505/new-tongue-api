@@ -64,7 +64,7 @@ export class EnglishFlashcardsRepository {
             },
             {
                 $sort : {
-                    "sm2.nextReview" : 1
+                    "createDate" : 1
                 }
             },
             {

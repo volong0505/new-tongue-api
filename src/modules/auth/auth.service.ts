@@ -11,7 +11,7 @@ export class AuthService {
         private readonly userService: UsersService,
         private jwtService: JwtService
     ) {
-        // this.register({email: 'volong0505@gmail.com', password: "123456", username: 'volong' })
+        // this.register({email: 'vantu@gmail.com', password: "123456", username: 'vantu' })
     }
 
     async signIn(email: string, password: string, res): Promise<any> {
