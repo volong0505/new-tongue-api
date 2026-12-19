@@ -11,24 +11,22 @@ export class EnglishStructuresService {
         
     ) {}
 
-    async findAll(query: any, req): Promise<any> {
-        const userId = await this.getUserId(req);
+    async findAll(): Promise<any> {
 
-        const raw = await this.repository.getAll(userId);
+        const raw = await this.repository.getAll();
 
         return {
             list: raw.map(e => ({
                 _id: e._id.toString(),
                 structure: e.structure,
-                description: e.description
+                description: e.description,
+                formula: e.formula
             }))
         }
     }
 
-    
-        async create(dto: any, req) {
-            const userId = await this.getUserId(req)
-            const newStructure = await this.repository.create(dto, userId);
+        async create(dto: any) {
+            const newStructure = await this.repository.create(dto);
             return newStructure
         }
 

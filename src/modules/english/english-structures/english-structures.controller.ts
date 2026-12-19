@@ -9,7 +9,7 @@ export class EnglishStructuresController {
         
             @Post()
             async create(@Body() body: any, @Request() req) {
-                return this.service.create(body, req)
+                return this.service.create(body)
             }
     
             // @Put()
@@ -30,8 +30,8 @@ export class EnglishStructuresController {
         
             @Get('find-all')
             // @UsesGuard(JwtAuth)
-            findAll(@Query() query: any, @Request() req): Promise<any> {
-                return this.service.findAll(query, req)
+            findAll(@Query() query: any): Promise<any> {
+                return this.service.findAll()
             }
             
 }

@@ -7,22 +7,22 @@ export type EnglishStrucutreDocument = HydratedDocument<EnglishStructure>;
 @Schema({})
 export class EnglishStructure {
     @Prop()
-    _id: Types.ObjectId;
-    
-    @Prop()
-    userId: Types.ObjectId;
+    _id!: Types.ObjectId;
 
     @Prop()
-    structure: string;
+    structure!: string;
 
     @Prop()
-    description: string;
+    description!: string;
 
     @Prop()
-    createDate: Date;
+    formula!: string;
 
     @Prop()
-    updateDate: Date
+    createDate!: Date;
+
+    @Prop()
+    updateDate!: Date
 }
 
 export const EnglishStructureSchema = SchemaFactory.createForClass(EnglishStructure)
